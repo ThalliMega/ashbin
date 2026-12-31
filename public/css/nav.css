@@ -1,0 +1,180 @@
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  view-transition-name: nav;
+}
+
+nav h1 {
+  word-break: break-all;
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+}
+
+#avatar {
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.nav-icon path,
+#lang-button path,
+#lang-button circle {
+  transition:
+    fill 0.2s ease-in-out,
+    stroke 0.2s ease-in-out,
+    opacity 0.2s ease-in-out;
+}
+
+.nav-icon,
+#lang-button {
+  cursor: pointer;
+  --fill: transparent;
+  --lang-selected: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-icon,
+  #lang-button {
+    transition:
+      scale 0.2s ease-in-out,
+      rotate 0.5s ease-in-out;
+  }
+}
+
+.nav-icon:active,
+#lang-button:active {
+  scale: 0.9;
+}
+
+.nav-icon:active,
+.nav-icon:focus {
+  --fill: light-dark(black, white);
+}
+
+#lang-button:active,
+#lang-button:focus {
+  --lang-selected: 1;
+}
+
+@media (hover: hover) {
+  .nav-icon:hover {
+    --fill: light-dark(black, white);
+  }
+
+  #lang-button:hover {
+    --lang-selected: 1;
+  }
+}
+
+.dark-icon {
+  stroke: light-dark(transparent, white);
+  fill: light-dark(transparent, var(--fill));
+}
+
+.nav-icon,
+#lang-button {
+  stroke: light-dark(black, white);
+  fill: var(--fill);
+}
+
+.light-icon {
+  stroke: light-dark(black, transparent);
+  fill: light-dark(var(--fill), transparent);
+}
+
+#system-theme,
+#system-lang {
+  stroke: light-dark(black, white);
+  fill: transparent;
+  stroke-width: 0.5;
+  scale: 2;
+  translate: -50% -50%;
+}
+
+svg {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #lang-diag {
+    transition-behavior: allow-discrete;
+    opacity: 0;
+    transform: scaleY(0);
+    &:open {
+      transform: scaleY(1);
+      opacity: 1;
+      @starting-style {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+    }
+  }
+}
+
+#lang-diag {
+  transition-property: all;
+  transition-duration: 0.4s;
+  transition-timing-function: ease;
+  background: light-dark(#aaa, #555);
+  border: none;
+  padding: 0;
+  &:open {
+    display: flex;
+    flex-direction: column;
+  }
+  ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    overflow: auto;
+    flex-grow: 1;
+    li {
+      button {
+        transition-property: background, color;
+        transition-duration: 0.4s;
+        transition-timing-function: ease;
+        box-shadow: none;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        text-align: start;
+        &:hover,
+        &:focus {
+          background: light-dark(#888, #777);
+        }
+      }
+    }
+  }
+  h2 {
+    text-align: center;
+  }
+  & > button {
+    align-self: center;
+    background-color: light-dark(#ccc, #333);
+  }
+}
+
+/* 使用 ::backdrop 伪元素直接选中原生 <dialog> 的遮罩层 */
+dialog {
+  &::backdrop {
+    transition-property: backdrop-filter;
+    transition-duration: 0.4s;
+    transition-timing-function: ease;
+    @starting-style {
+      backdrop-filter: none;
+    }
+    /* 使用高斯模糊，像素值越大越模糊 */
+    backdrop-filter: blur(0.25em);
+    background: transparent;
+  }
+}
+
+#lang-selected {
+  opacity: var(--lang-selected);
+}

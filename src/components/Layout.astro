@@ -1,0 +1,31 @@
+---
+interface Props {
+	title: string;
+	des: string;
+	lang: string;
+}
+const { title, des, lang } = Astro.props;
+---
+
+<html {lang}>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="author" content="Thallium Megalovania" />
+		<meta name="description" content={des} />
+		<meta name="keywords" content="ThalliMega,Thallium Megalovania,blog" />
+		<link rel="icon" href="/img/avatar.svg" />
+		<link rel="stylesheet" href="/css/main.css" />
+		<a
+			rel="me"
+			href="https://mastodon.social/@thallimega"
+			aria-hidden="true"
+			tabindex="-1"
+		></a>
+
+		<title>{title}</title>
+	</head>
+
+	<body>
+		<slot />
+	</body>
+</html>

@@ -1,0 +1,100 @@
+---
+interface Props {
+	href: string;
+	refreshLabel: string;
+}
+
+const { href, refreshLabel } = Astro.props;
+---
+
+<script>
+	class FriendTemplate extends HTMLElement {
+		#anchor = document.createElement("a");
+		connectedCallback() {
+			const href = this.getAttribute("data-href");
+			if (!href) {
+				console.error("friend does not have href");
+				this.remove();
+				return;
+			}
+
+			this.#anchor.href = href;
+			this.#anchor.target = "_blank";
+			this.#anchor.classList.add("friend-card", "shadow", "sk");
+			this.#anchor.ariaLabel = this.getAttribute("data-refresh-label");
+
+			this.appendChild(this.#anchor);
+			fetch(href, {
+				headers: {
+					Accept: "text/html",
+				},
+			})
+				.then((resp) => resp.text())
+				.then((resp) => this.parseMainpage(resp))
+				.catch(() => this.errMainpage())
+				.finally(() => {
+					this.#anchor.classList.remove("sk");
+					this.#anchor.removeAttribute("aria-label");
+				});
+		}
+		parseMainpage(resp: string) {
+			const parser = new DOMParser();
+			const doc = parser.parseFromString(resp, "text/html");
+
+			const title = doc.querySelector("title")?.textContent?.trim() ?? "";
+			const des =
+				doc
+					.querySelector('meta[name="description" i]')
+					?.getAttribute("content") ?? "";
+			const icon =
+				doc
+					.querySelector('link[rel="apple-touch-icon" i]')
+					?.getAttribute("href") ??
+				doc.querySelector('link[rel="icon" i]')?.getAttribute("href") ??
+				doc
+					.querySelector('link[rel="shortcut icon" i]')
+					?.getAttribute("href") ??
+				"";
+			const author =
+				doc
+					.querySelector('meta[name="author" i]')
+					?.getAttribute("content") ?? title;
+
+			const href = this.getAttribute("data-href");
+			if (!href) {
+				console.error("friend does not have href");
+				this.remove();
+				return;
+			}
+
+			const img = document.createElement("img");
+			img.classList.add("icon");
+			img.src = new URL(icon, href).toString();
+			img.alt = author;
+			const titleEle = document.createElement("h3");
+			titleEle.textContent = title;
+			const p = document.createElement("p");
+			p.textContent = des;
+			const titleP = document.createElement("div");
+			titleP.classList.add("title-content");
+			titleP.appendChild(titleEle);
+			titleP.appendChild(p);
+
+			this.#anchor.appendChild(img);
+			this.#anchor.appendChild(titleP);
+		}
+		errMainpage() {
+			const href = this.getAttribute("data-href");
+			if (!href) {
+				console.error("friend does not have href");
+				this.remove();
+				return;
+			}
+			const h3 = document.createElement("h3");
+			h3.textContent = href;
+			this.#anchor.appendChild(h3);
+		}
+	}
+	customElements.define("fri-end", FriendTemplate);
+</script>
+<fri-end data-href={href} data-refresh-label={refreshLabel}></fri-end>

@@ -1,0 +1,15 @@
+---
+import HeadNav from "@components/HeadNav.astro";
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<HeadNav
+	indexAria="跳转到主页"
+	{title}
+	friendAria="跳转到友链页面"
+	avatarAlt="我的头像"
+/>

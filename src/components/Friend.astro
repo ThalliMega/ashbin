@@ -1,0 +1,49 @@
+---
+import Layout from "@components/Layout.astro";
+import FriendCard from "@components/FriendCard.astro";
+interface Props {
+	title: string;
+	lang: string;
+	refreshLabel: string;
+}
+
+const { title, lang, refreshLabel } = Astro.props;
+
+const friendList = [
+	"https://blog.camb.moe",
+	"https://llx.life",
+	"https://linesoft.dev",
+	"https://blog.hikarilan.life",
+	"https://www.epicmo.cn",
+	"https://lhr.wiki",
+	"https://ntz.im",
+	"https://blog.xkeyc.com",
+	"https://xn--misa-mtf-s00n631csyres5ca.life",
+	"https://blog.eatswap.org/",
+	"https://blog.shanwer.top/",
+	"https://reubensun.com/",
+	"https://blog.hanbings.io/",
+	"https://blog.csbxd.fun/",
+	"https://www.hyosakura.com/",
+	"https://insights.nico.wang/",
+	"https://blog.sonui.cn/",
+	"https://barren.cat/",
+	"https://kagurayayoi.top/",
+	"https://me.ooo.cat/",
+	"https://iyn.me/i/",
+	"https://norand.top/",
+	"https://www.xn--ghq663ao0ncr3a.top/",
+	"https://amfysky.top/",
+	"https://www.oboard.fun/",
+	"https://blog.uni.moe/",
+];
+---
+
+<Layout {title} des={title} {lang}>
+	<slot />
+	<main>
+		{friendList.map((friend) => (
+			<FriendCard href={friend} {refreshLabel} />
+		))}
+	</main>
+</Layout>

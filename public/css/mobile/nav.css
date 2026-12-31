@@ -1,0 +1,53 @@
+nav {
+  flex-direction: column;
+  min-height: 10em;
+  margin: 3vh 0.5em;
+}
+
+nav div {
+  min-height: 10em;
+  gap: 2em;
+}
+
+nav h1 {
+  font-size: 1.5em;
+}
+
+.nav-icon,
+#lang-button {
+  height: min(15vw, 2.5em);
+  aspect-ratio: 1;
+}
+
+#avatar {
+  height: min(30vmin, 4em);
+  aspect-ratio: 1;
+}
+
+#lang-diag {
+  border-radius: 1em;
+}
+
+#lang-diag {
+  min-height: 70vh;
+  min-width: 70vw;
+  h2 {
+    padding-inline: 0.5em;
+  }
+
+  ul {
+    min-height: 5em;
+  }
+
+  li button {
+    padding-inline: 2em;
+    min-height: 5em;
+  }
+
+  & > button {
+    min-width: 7em;
+    padding: 0.5em 1em;
+    margin: 1em;
+    border-radius: 1em;
+  }
+}
