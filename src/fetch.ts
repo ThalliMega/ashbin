@@ -37,6 +37,7 @@ async function asset(request: Request) {
 	if (res.headers.get("Content-Type") === "text/html") {
 		res.headers.set("Content-Type", "text/html; charset=utf-8");
 	}
+	res.headers.set("Access-Control-Allow-Origin", "*");
 	res.headers.set("Cache-Control", "public, max-age=0");
 	res.headers.set("cloudflare-cdn-cache-control", "public, max-age=2592000");
 	res.headers.append("Vary", "Accept-Language, Accept-Encoding");
